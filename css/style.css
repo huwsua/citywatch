@@ -1,0 +1,309 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Fredoka", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  background-image: url("../img/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Navigation */
+
+header {
+  padding: 0 10vh;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.nav_logo h1 a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.7rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.nav_link {
+  display: flex;
+  list-style: none;
+}
+
+.nav_link li {
+  padding: 0 15px;
+}
+
+.nav_link a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.nav_link a:hover {
+  color: #ccc;
+}
+
+/* Main content */
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Login box */
+
+.login_box {
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  padding: 40px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login_box h1 {
+  color: black;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.login_form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login_form input[type="text"],
+.login_form input[type="password"],
+.login_form input[type="submit"] {
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.login_form input[type="submit"] {
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 16px;
+}
+
+.login_form input[type="submit"]:hover {
+  background-color: rgb(26, 26, 26);
+}
+
+/* Reports section */
+
+.reports {
+  max-width: 95%;
+  width: 100%;
+  margin: auto;
+  padding: 40px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.reports h1 {
+  color: black;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Reports table */
+
+.report_box {
+  width: 100%;
+}
+
+.report_table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.report_table th,
+.report_table td {
+  padding: 15px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.report_table th {
+  background-color: #1B263B;
+  color: white;
+  font-weight: 400;
+}
+
+.report_table td {
+  color: #222;
+}
+
+.report_table tbody tr {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.report_table tr:hover {
+  background-color: rgba(220, 220, 220, 1);
+  cursor: default;
+}
+
+/* Buttons */
+
+.btn {
+  background: #ffffff;
+  border-radius: 6px;
+  color: #000000;
+  font-size: 14.5px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 10px 0;
+  float: right;
+  padding: 10px;
+}
+
+.btn:hover {
+  background: #f5f5f5;
+  text-decoration: none;
+}
+/* Notification button */
+
+.notification {
+    position: relative;
+}
+
+.notification_btn {
+    position: relative;
+    background: none;
+    border: none;
+    color: white;
+    font-family: "Fredoka", sans-serif;
+    font-size: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+/* Unread notification counter */
+
+.notification_count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: red;
+    color: white;
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0 3px;
+}
+
+/* Notification dropdown */
+
+.notification_dropdown {
+    display: none;
+    position: absolute;
+
+    top: 45px;
+    right: 0;
+
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+
+    background-color: white;
+    color: black;
+
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    z-index: 1000;
+}
+
+.notification_dropdown h3 {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    font-weight: 500;
+}
+
+/* Individual notifications */
+
+.notification_item {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.notification_item p {
+    font-size: 15px;
+    color: #222;
+}
+
+.notification_item small {
+    display: block;
+    margin-top: 6px;
+    color: #777;
+    font-size: 12px;
+}
+
+/* Unread notifications */
+
+.notification_item.unread {
+    background-color: #e8f0fe;
+}
+
+/* Read notifications */
+
+.notification_item.read {
+    background-color: white;
+}
+
+.no_notifications {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
+
+.nav_link {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav_link li {
+    display: flex;
+    align-items: center;
+}
