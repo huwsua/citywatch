@@ -1,105 +1,77 @@
+<?php
+require_once("auth.php");
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+$sql = "SELECT REPORT.*, AREA.Name AS AreaName, CATEGORY.Name AS CategoryName, CITY_ISSUE.Severity, ORGANIZATION.Name AS OrgName
+        FROM REPORT
+        JOIN AREA ON AREA.AreaID = REPORT.AreaID
+        LEFT JOIN CITY_ISSUE ON CITY_ISSUE.ReportID = REPORT.ReportID
+        LEFT JOIN CATEGORY ON CATEGORY.CategoryID = CITY_ISSUE.CategoryID
+        LEFT JOIN ORGANIZATION ON ORGANIZATION.OrgID = REPORT.OrgID";
 
-    <link rel="stylesheet" href="css/style.css" />
+if ($_SESSION["Role"] == "Citizen") {
+    $sql .= " WHERE REPORT.ReporterID = " . $_SESSION["UserID"];
+} else {
+    $sql .= " WHERE REPORT.OrgID = " . $_SESSION["OrgID"];
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+$sql .= " ORDER BY REPORT.ReportID DESC";
+$reports = mysqli_query($conn, $sql);
 
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet" />
-
-    <title>CITY WATCH - Reports</title>
-</head>
-
-<body>
-
-    <header>
-        <nav>
-            <div class="nav_logo">
-                <h1><a href="index.php">CITY WATCH</a></h1>
-            </div>
-
-            <ul class="nav_link">
-                <li><a href="show_reports.php">REPORTS</a></li>
-                <li><a href="#">USER</a></li>
-            </ul>
-        </nav>
-    </header>
-
+require_once("header.php");
+?>
     <main>
-        <section class="reports">
+        <div class="box">
+            <h1>Reports</h1>
 
-            <div class="report_box">
+            <div class="table_box">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Area</th>
+                        <th>Address</th>
+                        <th>Severity</th>
+                        <th>Assigned To</th>
+                        <th>Status</th>
+                        <?php if ($_SESSION["Role"] == "Authority") { ?>
+                            <th>Update</th>
+                        <?php } ?>
+                    </tr>
 
-                <h1>Reports List</h1>
+                    <?php while ($row = mysqli_fetch_assoc($reports)) { ?>
+                        <tr>
+                            <td><?php echo $row["ReportID"]; ?></td>
+                            <td>
+                                <b><?php echo htmlspecialchars($row["Title"]); ?></b><br>
+                                <small><?php echo htmlspecialchars($row["Description"] ?? ""); ?></small>
+                            </td>
+                            <td><?php echo $row["CategoryName"]; ?></td>
+                            <td><?php echo $row["AreaName"]; ?></td>
+                            <td><?php echo htmlspecialchars($row["AddressText"] ?? ""); ?></td>
+                            <td><?php echo $row["Severity"]; ?></td>
+                            <td><?php echo $row["OrgName"]; ?></td>
+                            <td><?php echo $row["Status"]; ?></td>
 
-                <div class="table_container">
-
-                    <table class="report_table">
-
-                        <thead>
-                            <tr>
-                                <th>Report ID</th>
-                                <th>Title</th>
-                                <th>Description</th>
-                                <th>Incident Date Time</th>
-                                <th>Submitted At</th>
-                                <th>Latitude</th>
-                                <th>Longitude</th>
-                                <th>Address</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <?php
-
-                            require_once("DBconnect.php");
-
-                            $sql = "SELECT * FROM report";
-                            $result = mysqli_query($conn, $sql);
-
-                            if (mysqli_num_rows($result) > 0) {
-
-                                while ($row = mysqli_fetch_array($result)) {
-
-                            ?>
-
-                            <tr>
-                                <td><?php echo htmlspecialchars($row["ReportID"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["Title"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["Description"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["IncidentDateTime"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["SubmittedAt"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["Latitude"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["Longitude"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["AddressText"]); ?></td>
-                                <td><?php echo htmlspecialchars($row["Status"]); ?></td>
-                            </tr>
-
-                            <?php
-
-                                }
-
-                            }
-
-                            ?>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+                            <?php if ($_SESSION["Role"] == "Authority") { ?>
+                                <td>
+                                    <form action="update_status.php" method="post">
+                                        <input type="hidden" name="report_id" value="<?php echo $row["ReportID"]; ?>">
+                                        <select name="status">
+                                            <option>Sending Help</option>
+                                            <option>Under Review</option>
+                                            <option>Resolved</option>
+                                        </select>
+                                        <input type="text" name="note" value="Sending help" maxlength="100">
+                                        <input type="submit" value="Send">
+                                    </form>
+                                </td>
+                            <?php } ?>
+                        </tr>
+                    <?php } ?>
+                </table>
             </div>
-
-        </section>
+        </div>
     </main>
-
 </body>
 </html>

@@ -1,50 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap"
-      rel="stylesheet"
-    />
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CITY WATCH</title>
-  </head>
-  <body>
-    <header>
-      <nav>
-        <div class="nav_logo">
-          <h1><a href="index.php">CITY WATCH</a></h1>
-        </div>
-        <ul class="nav_link">
-          <!-- <li><a href="show_students.php">Students</a></li>
-          <li><a href="#">Teachers</a></li> -->
-        </ul>
-      </nav>
-    </header>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a class="logo" href="index.php">CITY WATCH</a>
+    </nav>
+
     <main>
-      <section class="login">
-        <div class="login_box">
-          <h1>Login</h1>
-          <form class="login_form" action="login.php" method="post">
-            <input
-              type="text"
-              id="username"
-              name="username"
-              placeholder="username"
-            />
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="password"
-            />
-            <input type="submit" value="Submit" />
-          </form>
+        <div class="box small">
+            <h1>Login</h1>
+
+            <?php if (isset($_GET["error"])) { ?>
+                <p class="error">Wrong username or password</p>
+            <?php } ?>
+
+            <form action="login.php" method="post">
+                <input type="text" id="username" name="username" placeholder="username" required>
+                <input type="password" id="password" name="password" placeholder="password" required>
+                <input type="submit" value="Submit">
+            </form>
+
+            <button type="button" onclick="fillLogin('citizen1', 'citizen123')">Citizen</button>
+            <button type="button" onclick="fillLogin('authority1', 'fire123')">Authority</button>
         </div>
-      </section>
     </main>
-  </body>
+
+    <script>
+        function fillLogin(username, password) {
+            document.getElementById("username").value = username;
+            document.getElementById("password").value = password;
+        }
+    </script>
+</body>
 </html>

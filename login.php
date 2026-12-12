@@ -1,39 +1,39 @@
-
 <?php
 session_start();
-require_once('DBconnect.php');
+require_once("DBconnect.php");
 
-if (isset($_POST['username']) && isset($_POST['password'])) {
+if (isset($_POST["username"]) && isset($_POST["password"])) {
+    $username = mysqli_real_escape_string($conn, $_POST["username"]);
+    $password = $_POST["password"];
 
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    $result = mysqli_query($conn, "SELECT * FROM USER WHERE Email = '$username'");
+    $user = mysqli_fetch_assoc($result);
 
-    $sql = "SELECT * FROM user
-            WHERE userid = ? AND passwordhash = ?";
+    if ($user && password_verify($password, $user["PasswordHash"])) {
+        $userID = $user["UserID"];
+        $_SESSION["UserID"] = $userID;
+        $_SESSION["Name"] = $user["FirstName"] . " " . $user["LastName"];
 
-    $stmt = mysqli_prepare($conn, $sql);
+        $citizen = mysqli_query($conn, "SELECT * FROM CITIZEN WHERE UserID = $userID");
 
-    mysqli_stmt_bind_param($stmt, "ss", $username, $password);
+        if (mysqli_num_rows($citizen) > 0) {
+            $_SESSION["Role"] = "Citizen";
+        } else {
+            $result = mysqli_query($conn, "SELECT ORGANIZATION.OrgID, ORGANIZATION.Name
+                                           FROM AUTHORITY_REP
+                                           JOIN ORGANIZATION ON ORGANIZATION.OrgID = AUTHORITY_REP.OrgID
+                                           WHERE AUTHORITY_REP.UserID = $userID");
+            $org = mysqli_fetch_assoc($result);
 
-    mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result($stmt);
-
-    if (mysqli_num_rows($result) > 0) {
-
-        $row = mysqli_fetch_assoc($result);
-
-        // Store the logged-in user's ID
-        $_SESSION["UserID"] = $row["UserID"];
+            $_SESSION["Role"] = "Authority";
+            $_SESSION["OrgID"] = $org["OrgID"] ?? 0;
+            $_SESSION["OrgName"] = $org["Name"] ?? "";
+        }
 
         header("Location: home.php");
         exit();
-
-    } else {
-
-        header("Location: index.php");
-        exit();
-
     }
 }
+
+header("Location: index.php?error=1");
 ?>
